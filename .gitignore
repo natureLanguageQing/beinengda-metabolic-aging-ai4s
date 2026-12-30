@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large data & cloud artifacts (generated on GitHub Actions)
+data/raw/
+data/processed/
+outputs/models/
+outputs/figures/
+outputs/reports/
+
+# OS
+.DS_Store

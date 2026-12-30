@@ -1,0 +1,71 @@
+institute:
+  name_zh: "贝能达医养康研究院"
+  name_en: "Beinengda Institute of Medicine, Wellness & Longevity"
+  theme:
+    background: "#FFFFFF"
+    primary_red: "#C8102E"
+    deep_red: "#8B0018"
+    charcoal: "#222222"
+
+targets:
+  ampk:
+    name: "AMP-activated protein kinase (AMPK, Homo sapiens)"
+    biological_role: "Cellular energy sensor & metabolic master switch (ADaM allosteric activation pocket)"
+    chembl_ids:
+      - "CHEMBL2096907"  # AMPK protein complex group (12,296 raw activities; 406 pChEMBL)
+      - "CHEMBL2111345"  # AMPK alpha-1/beta-1/gamma-1 complex (974 raw activities; 180 pChEMBL)
+      - "CHEMBL4045"     # AMPK catalytic subunit alpha-1 / PRKAA1 (2,711 raw activities; 463 pChEMBL)
+      - "CHEMBL2116"     # AMPK catalytic subunit alpha-2 / PRKAA2 (2,918 raw activities; 198 pChEMBL)
+    pdb_structures:
+      - pdb_id: "5ISO"
+        resolution: 2.63
+        allosteric_ligand: "992"
+        ligand_alias: "Compound 991 (benzimidazole ADaM activator)"
+      - pdb_id: "6B1U"
+        resolution: 2.77
+        allosteric_ligand: "CG7"
+        ligand_alias: "SC4 (a2b1g1 ADaM activator)"
+      - pdb_id: "6C9F"
+        resolution: 2.924
+        allosteric_ligand: "R34"
+        ligand_alias: "R734 (pharmacological ADaM activator)"
+      - pdb_id: "4CFE"
+        resolution: 3.023
+        allosteric_ligand: "992"
+        ligand_alias: "Compound 991 (canonical full-length complex)"
+
+  sirt1:
+    name: "NAD-dependent protein deacetylase sirtuin-1 (SIRT1, Homo sapiens)"
+    biological_role: "Longevity-associated NAD+ deacetylase (N-terminal STACs allosteric domain & catalytic pocket)"
+    chembl_ids:
+      - "CHEMBL4506"     # Human SIRT1 single protein (3,684 raw activities; 928 pChEMBL)
+    pdb_structures:
+      - pdb_id: "4KXQ"
+        resolution: 1.849
+        allosteric_ligand: "APR"
+        ligand_alias: "ADP-ribose (high-resolution closed catalytic state)"
+      - pdb_id: "4ZZI"
+        resolution: 2.735
+        allosteric_ligand: "4TQ"
+        ligand_alias: "STAC-1 activator + 1NS inhibitor complex"
+      - pdb_id: "4ZZJ"
+        resolution: 2.740
+        allosteric_ligand: "4TQ"
+        ligand_alias: "STAC-1 activator + Carba-NAD substrate complex"
+      - pdb_id: "5BTR"
+        resolution: 3.20
+        allosteric_ligand: "STL"
+        ligand_alias: "Resveratrol (natural stilbenoid activator)"
+
+screening:
+  active_threshold_pactivity: 6.0
+  min_qed: 0.40
+  max_sa_score: 5.0
+  max_lipinski_violations: 1
+  require_zero_pains: true
+  require_zero_brenk: true
+  synergy_weights:
+    harmonic_dual: 0.45
+    mean_activity: 0.20
+    qed: 0.20
+    sa_ease: 0.15

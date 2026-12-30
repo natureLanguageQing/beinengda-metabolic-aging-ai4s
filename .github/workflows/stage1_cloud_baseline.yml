@@ -1,0 +1,91 @@
+name: Stage 1 Cloud Baseline (AMPK/SIRT1 AI4S)
+
+on:
+  workflow_dispatch:
+    inputs:
+      smoke_test:
+        description: "Run lightweight smoke test (120 records/target) instead of full ChEMBL fetch"
+        required: false
+        default: false
+        type: boolean
+      n_estimators:
+        description: "Number of trees for RandomForest baseline"
+        required: false
+        default: "400"
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "config/**"
+      - "tests/**"
+      - ".github/workflows/stage1_cloud_baseline.yml"
+
+jobs:
+  unit-tests:
+    name: Unit Tests & Code Sanity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Run unit tests
+        run: pytest -v
+
+  cloud-baseline-pipeline:
+    name: Full ChEMBL/PDB Fetch & Dual-Target Baseline
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Step 1 - Fetch & Curate ChEMBL + RCSB PDB Metadata
+        run: |
+          SMOKE_FLAG=""
+          if [ "${{ inputs.smoke_test }}" = "true" ]; then
+            SMOKE_FLAG="--smoke-test"
+          fi
+          python scripts/01_fetch_chembl_pdb.py $SMOKE_FLAG --output-dir data/processed
+
+      - name: Step 2 - Train Dual-Target Baseline, Synergy Scoring & NP Enrichment
+        run: |
+          python scripts/02_train_dual_baseline.py \
+            --data-dir data/processed \
+            --output-dir outputs \
+            --n-estimators "${{ inputs.n_estimators || '400' }}"
+
+      - name: Upload Stage 1 Cloud Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: beinengda-ampk-sirt1-stage1-artifacts
+          path: |
+            data/processed/dataset_verification_summary.json
+            outputs/reports/
+            outputs/figures/
+          retention-days: 30
